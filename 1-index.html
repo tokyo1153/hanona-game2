@@ -1,0 +1,2702 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#21132d">
+<title>حنونة ومهمة استرجاع الابتسامة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --pink:#ff6f9f;
+  --pink2:#ffc0d5;
+  --gold:#ffd66b;
+  --cream:#fff8e7;
+  --purple:#6d3d84;
+  --dark:#21132d;
+  --mint:#7ee1bc;
+  --blue:#86cfff;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  overflow-x:hidden;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+  color:#fff;
+  font-family:"Cairo",sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%,rgba(255,214,107,.2),transparent 25%),
+    radial-gradient(circle at 88% 84%,rgba(255,111,159,.22),transparent 28%),
+    linear-gradient(150deg,#190d29,#553064 52%,#a74c75);
+  transition:background .6s;
+}
+body.day{
+  background:
+    radial-gradient(circle at 12% 12%,rgba(255,255,255,.55),transparent 25%),
+    linear-gradient(150deg,#6e9fd3,#c080b0 55%,#f1a2b8);
+}
+button,input{font-family:inherit}
+button{cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.bg span{
+  position:absolute;
+  bottom:-55px;
+  opacity:.14;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  to{transform:translateY(-115vh) rotate(150deg);opacity:0}
+}
+.app{
+  position:relative;
+  z-index:2;
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:calc(58px + env(safe-area-inset-top)) calc(15px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(15px + env(safe-area-inset-left));
+}
+.screen{
+  display:none;
+  width:100%;
+  max-width:510px;
+  animation:screenIn .48s ease;
+}
+.screen.active{display:block}
+@keyframes screenIn{
+  from{opacity:0;transform:translateY(20px) scale(.98)}
+  to{opacity:1;transform:none}
+}
+.card{
+  overflow:hidden;
+  padding:24px 18px;
+  text-align:center;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:30px;
+  background:rgba(255,255,255,.1);
+  box-shadow:0 28px 70px rgba(0,0,0,.38);
+  backdrop-filter:blur(17px);
+}
+.tag{
+  display:inline-block;
+  margin-bottom:12px;
+  padding:7px 14px;
+  border:1px solid rgba(255,214,107,.45);
+  border-radius:999px;
+  color:var(--gold);
+  background:rgba(255,214,107,.12);
+  font-size:13px;
+  font-weight:900;
+}
+h1{margin-bottom:8px;font-size:28px;font-weight:900;line-height:1.5}
+h2{margin-bottom:8px;font-size:23px;font-weight:900;line-height:1.55}
+h3{font-size:18px}
+p{font-size:15px;line-height:1.9}
+.pink{color:var(--pink2)}
+.gold{color:var(--gold)}
+.small{margin-top:9px;font-size:12px;opacity:.72}
+.btn{
+  min-width:180px;
+  margin-top:16px;
+  padding:13px 24px;
+  border:0;
+  border-radius:999px;
+  color:var(--dark);
+  background:linear-gradient(135deg,var(--gold),var(--cream));
+  box-shadow:0 11px 25px rgba(0,0,0,.25);
+  font-size:16px;
+  font-weight:900;
+  transition:.15s;
+}
+.btn:active{transform:scale(.95)}
+.btn.secondary{
+  min-width:0;
+  color:#fff;
+  border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.1);
+  box-shadow:none;
+}
+.btn.pinkBtn{
+  color:#fff;
+  background:linear-gradient(135deg,#ff6f9f,#cc4d88);
+}
+.topbar{
+  position:fixed;
+  z-index:100;
+  top:calc(9px + env(safe-area-inset-top));
+  left:calc(9px + env(safe-area-inset-left));
+  right:calc(9px + env(safe-area-inset-right));
+  display:flex;
+  justify-content:space-between;
+  gap:6px;
+  pointer-events:none;
+}
+.topgroup{display:flex;gap:6px}
+.topbar button{
+  pointer-events:auto;
+  padding:7px 10px;
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:999px;
+  color:#fff;
+  background:rgba(0,0,0,.36);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  font-size:11px;
+  font-weight:900;
+}
+.topbar .sos{
+  border-color:rgba(255,111,159,.75);
+  background:rgba(173,45,101,.56);
+}
+
+/* Character */
+.stage{
+  position:relative;
+  height:265px;
+  margin:11px 0 4px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:25px;
+  background:
+    radial-gradient(circle at 78% 16%,#fff0aa 0 7%,transparent 7.5%),
+    linear-gradient(#72529a 0 62%,#4a315d 62% 66%,#251a35 66%);
+}
+.stars{
+  position:absolute;
+  inset:0 0 38%;
+  opacity:.62;
+  background-image:
+    radial-gradient(circle,#fff 0 1px,transparent 1.8px),
+    radial-gradient(circle,#ffd66b 0 1.2px,transparent 2px);
+  background-position:10px 15px,37px 43px;
+  background-size:58px 52px,73px 61px;
+}
+.house{
+  position:absolute;
+  left:20px;
+  bottom:34%;
+  width:95px;
+  height:80px;
+  border-radius:8px 8px 0 0;
+  background:#edb7b1;
+}
+.house:before{
+  content:"";
+  position:absolute;
+  top:-42px;
+  left:-10px;
+  border-right:58px solid transparent;
+  border-bottom:48px solid #8c3f60;
+  border-left:58px solid transparent;
+}
+.house:after{
+  content:"";
+  position:absolute;
+  right:15px;
+  bottom:0;
+  width:27px;
+  height:49px;
+  border-radius:13px 13px 0 0;
+  background:#5b3653;
+}
+.window{
+  position:absolute;
+  z-index:2;
+  top:17px;
+  left:14px;
+  width:29px;
+  height:28px;
+  border:4px solid #fff2bd;
+  border-radius:4px;
+  background:#ffd66b;
+  box-shadow:0 0 18px #ffd66b;
+}
+.road{
+  position:absolute;
+  right:0;
+  bottom:15%;
+  width:200%;
+  height:4px;
+  opacity:.25;
+  background:repeating-linear-gradient(90deg,#fff 0 28px,transparent 28px 60px);
+  animation:roadMove 1.2s linear infinite;
+}
+@keyframes roadMove{to{transform:translateX(60px)}}
+.speech{
+  position:absolute;
+  z-index:8;
+  top:18px;
+  right:126px;
+  max-width:190px;
+  padding:10px 13px;
+  border-radius:17px 17px 5px 17px;
+  color:#422348;
+  background:#fff;
+  box-shadow:0 8px 20px rgba(0,0,0,.2);
+  font-size:13px;
+  font-weight:900;
+  line-height:1.55;
+  animation:bubble 2s ease-in-out infinite;
+}
+@keyframes bubble{50%{transform:translateY(-4px)}}
+.shadow{
+  position:absolute;
+  right:38px;
+  bottom:22px;
+  z-index:3;
+  width:105px;
+  height:18px;
+  border-radius:50%;
+  background:rgba(0,0,0,.34);
+}
+.character{
+  position:absolute;
+  z-index:5;
+  right:34px;
+  bottom:28px;
+  width:120px;
+  height:195px;
+  transform-origin:50% 100%;
+  filter:drop-shadow(0 13px 8px rgba(0,0,0,.28));
+  animation:idle 1.8s ease-in-out infinite;
+}
+.character svg,.player svg,.bossHero svg,.memoryHero svg{width:100%;height:100%;overflow:visible}
+@keyframes idle{
+  0%,100%{transform:translateY(0) rotate(-1deg)}
+  50%{transform:translateY(-6px) rotate(1deg)}
+}
+.character.walking{animation:walking .38s ease-in-out infinite}
+@keyframes walking{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-9px) rotate(2deg)}
+}
+.character.jumping{animation:heroJump .8s cubic-bezier(.25,.72,.35,1)}
+@keyframes heroJump{
+  0%,100%{transform:translateY(0)}
+  46%{transform:translateY(-80px) rotate(-6deg)}
+}
+.character.celebrating{animation:celebrating .55s ease-in-out infinite}
+@keyframes celebrating{
+  0%,100%{transform:translateY(0) rotate(-5deg)}
+  50%{transform:translateY(-18px) rotate(6deg)}
+}
+.arm-left{transform-origin:72px 96px;animation:armLeft 1.8s ease-in-out infinite}
+.arm-right{transform-origin:38px 96px;animation:armRight 1.8s ease-in-out infinite}
+.leg-left{transform-origin:60px 140px}
+.leg-right{transform-origin:46px 140px}
+.walking .arm-left,.running .arm-left{animation:armWalk .38s ease-in-out infinite alternate}
+.walking .arm-right,.running .arm-right{animation:armWalk .38s ease-in-out infinite alternate-reverse}
+.walking .leg-left,.running .leg-left{animation:legWalk .38s ease-in-out infinite alternate}
+.walking .leg-right,.running .leg-right{animation:legWalk .38s ease-in-out infinite alternate-reverse}
+@keyframes armLeft{50%{transform:rotate(-7deg)}}
+@keyframes armRight{50%{transform:rotate(7deg)}}
+@keyframes armWalk{to{transform:rotate(23deg)}}
+@keyframes legWalk{to{transform:rotate(13deg)}}
+.eye{transform-origin:center;animation:blink 4s infinite}
+@keyframes blink{
+  0%,45%,49%,100%{transform:scaleY(1)}
+  47%{transform:scaleY(.08)}
+}
+
+/* Selections */
+.grid2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:15px;
+}
+.choice{
+  padding:14px 9px;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:20px;
+  color:#fff;
+  background:rgba(255,255,255,.09);
+  font-size:14px;
+  font-weight:900;
+  transition:.18s;
+}
+.choice b{display:block;font-size:28px;margin-bottom:3px}
+.choice:hover,.choice.selected{
+  transform:translateY(-3px);
+  color:#63264f;
+  border-color:#fff;
+  background:#fff;
+}
+.companion-preview{
+  min-height:54px;
+  margin-top:13px;
+  padding:10px;
+  border-radius:18px;
+  background:rgba(0,0,0,.16);
+  font-weight:900;
+}
+.companion-bounce{
+  display:inline-block;
+  margin-left:6px;
+  font-size:29px;
+  animation:companionBounce .8s ease-in-out infinite alternate;
+}
+@keyframes companionBounce{to{transform:translateY(-7px) rotate(6deg)}}
+
+/* Map */
+.map{display:grid;gap:9px;margin-top:14px;text-align:right}
+.step{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:11px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:19px;
+  background:rgba(0,0,0,.13);
+}
+.step i{
+  display:grid;
+  place-items:center;
+  min-width:41px;
+  height:41px;
+  border-radius:50%;
+  background:rgba(255,214,107,.17);
+  font-style:normal;
+  font-size:21px;
+}
+.step b{display:block;color:var(--gold);font-size:14px}
+.step span{font-size:11px;opacity:.78}
+
+/* Runner */
+.game-card{padding:15px}
+.hud{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:7px;
+  margin-bottom:8px;
+}
+.stat{
+  padding:7px 6px;
+  border-radius:14px;
+  background:rgba(0,0,0,.2);
+  font-size:11px;
+  font-weight:900;
+}
+.letters{
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  margin-bottom:8px;
+}
+.letters span{
+  display:grid;
+  place-items:center;
+  width:33px;
+  height:33px;
+  border:2px dashed rgba(255,214,107,.5);
+  border-radius:50%;
+  color:rgba(255,255,255,.35);
+  font-weight:900;
+}
+.letters span.got{
+  color:var(--dark);
+  border-style:solid;
+  background:var(--gold);
+  box-shadow:0 0 12px var(--gold);
+}
+.hugbar{
+  position:relative;
+  height:13px;
+  margin-bottom:8px;
+  overflow:hidden;
+  border-radius:99px;
+  background:rgba(0,0,0,.25);
+}
+.hugbar i{
+  display:block;
+  width:0;
+  height:100%;
+  background:linear-gradient(90deg,var(--pink),var(--gold));
+  transition:width .3s;
+}
+.hugbar b{
+  position:absolute;
+  inset:0;
+  font-size:9px;
+  line-height:13px;
+  text-align:center;
+}
+.game{
+  position:relative;
+  height:390px;
+  overflow:hidden;
+  touch-action:manipulation;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:24px;
+  background:
+    radial-gradient(circle at 80% 12%,#fff3a5 0 6%,transparent 6.5%),
+    linear-gradient(#675097 0 65%,#342643 65%);
+}
+.game.hug{
+  background:
+    radial-gradient(circle at 80% 12%,#fff3a5 0 6%,transparent 6.5%),
+    linear-gradient(#bc6b9e 0 65%,#5a3a62 65%);
+}
+.game:before{
+  content:"";
+  position:absolute;
+  right:0;
+  bottom:31%;
+  width:200%;
+  height:90px;
+  opacity:.45;
+  background:
+    linear-gradient(135deg,transparent 75%,#261d38 75%) 0 0/120px 100%,
+    linear-gradient(45deg,transparent 75%,#39284d 75%) 60px 0/130px 100%;
+  animation:city 4s linear infinite;
+}
+@keyframes city{to{transform:translateX(130px)}}
+.floor{
+  position:absolute;
+  right:0;
+  bottom:0;
+  width:200%;
+  height:106px;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 45px,rgba(255,255,255,.1) 45px 48px),
+    linear-gradient(#503758,#241a31);
+  animation:floorMove 1.7s linear infinite;
+}
+@keyframes floorMove{to{transform:translateX(95px)}}
+.player{
+  position:absolute;
+  z-index:5;
+  right:35px;
+  bottom:57px;
+  width:79px;
+  height:128px;
+  filter:drop-shadow(0 9px 5px rgba(0,0,0,.35));
+}
+.player.running{animation:runner .34s ease-in-out infinite}
+@keyframes runner{50%{transform:translateY(-4px) rotate(2deg)}}
+.gameCompanion{
+  position:absolute;
+  z-index:6;
+  right:105px;
+  bottom:55px;
+  font-size:33px;
+  animation:petRun .45s ease-in-out infinite alternate;
+}
+@keyframes petRun{to{transform:translateY(-8px) rotate(5deg)}}
+.shieldRing{
+  position:absolute;
+  inset:-7px;
+  display:none;
+  border:3px solid rgba(126,225,188,.9);
+  border-radius:50%;
+  box-shadow:0 0 18px rgba(126,225,188,.7);
+  animation:pulse .8s infinite;
+}
+.shieldActive .shieldRing{display:block}
+@keyframes pulse{50%{transform:scale(1.1);opacity:.65}}
+.item{
+  position:absolute;
+  z-index:4;
+  left:-75px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  animation:moveItem linear forwards;
+}
+@keyframes moveItem{to{left:110%}}
+.collectible{width:52px;height:52px;font-size:38px}
+.letterItem{
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  color:var(--dark);
+  background:var(--gold);
+  box-shadow:0 0 16px var(--gold);
+  font-size:24px;
+  font-weight:900;
+}
+.cloud{
+  bottom:52px;
+  width:60px;
+  height:44px;
+  font-size:40px;
+}
+.pop{
+  position:absolute;
+  z-index:20;
+  color:var(--gold);
+  text-shadow:0 2px 6px rgba(0,0,0,.5);
+  font-size:17px;
+  font-weight:900;
+  pointer-events:none;
+  animation:popUp .8s ease-out forwards;
+}
+@keyframes popUp{
+  to{transform:translateY(-65px) scale(1.25);opacity:0}
+}
+.banner{
+  position:absolute;
+  z-index:11;
+  top:14px;
+  left:50%;
+  display:none;
+  padding:9px 15px;
+  border-radius:999px;
+  color:#6b2b58;
+  background:#fff;
+  font-size:13px;
+  font-weight:900;
+  white-space:nowrap;
+  transform:translateX(-50%);
+}
+.banner.show{display:block;animation:bubble 1s infinite}
+.overlay{
+  position:absolute;
+  z-index:30;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  background:rgba(20,10,31,.82);
+  backdrop-filter:blur(5px);
+}
+.overlay.show{display:flex}
+.overlay>div{
+  width:100%;
+  padding:22px 16px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:24px;
+  background:rgba(255,255,255,.11);
+}
+.overlay b{display:block;color:var(--gold);font-size:22px}
+.controls{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:9px;
+  margin-top:11px;
+}
+.jump,.pause{
+  padding:13px;
+  border-radius:19px;
+  font-size:15px;
+  font-weight:900;
+}
+.jump{
+  border:0;
+  color:#3a2346;
+  background:linear-gradient(135deg,var(--gold),#fff);
+}
+.pause{
+  color:#fff;
+  border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.11);
+}
+
+/* Memory game */
+.memory-wrap{
+  position:relative;
+  min-height:430px;
+  margin-top:12px;
+  padding:13px;
+  overflow:hidden;
+  border-radius:23px;
+  background:rgba(0,0,0,.16);
+}
+.memory-info{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:10px;
+  font-size:13px;
+  font-weight:900;
+}
+.memory-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+}
+.memory-card{
+  position:relative;
+  height:85px;
+  border:0;
+  border-radius:17px;
+  background:transparent;
+  perspective:600px;
+}
+.memory-card .inner{
+  position:absolute;
+  inset:0;
+  transform-style:preserve-3d;
+  transition:transform .45s;
+}
+.memory-card.open .inner,.memory-card.matched .inner{transform:rotateY(180deg)}
+.memory-card .front,.memory-card .back{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  border-radius:17px;
+  backface-visibility:hidden;
+}
+.memory-card .front{
+  color:#fff;
+  border:1px solid rgba(255,255,255,.24);
+  background:linear-gradient(145deg,#98537e,#60366e);
+  font-size:27px;
+}
+.memory-card .back{
+  color:#55233f;
+  background:linear-gradient(145deg,#fff,#ffd7e5);
+  font-size:33px;
+  transform:rotateY(180deg);
+}
+.memory-card.matched .back{
+  box-shadow:0 0 16px rgba(255,214,107,.75);
+  background:linear-gradient(145deg,#fff6c8,#ffd4e4);
+}
+.memoryHero{
+  position:absolute;
+  right:3px;
+  bottom:-25px;
+  width:72px;
+  height:117px;
+  opacity:.75;
+  pointer-events:none;
+}
+
+/* Boss */
+.hpbar{
+  position:relative;
+  height:14px;
+  margin-bottom:10px;
+  overflow:hidden;
+  border-radius:99px;
+  background:rgba(0,0,0,.3);
+}
+.hpbar i{
+  display:block;
+  width:100%;
+  height:100%;
+  background:linear-gradient(90deg,#7b719f,#3f3f66);
+  transition:width .3s;
+}
+.hpbar b{
+  position:absolute;
+  inset:0;
+  font-size:10px;
+  line-height:14px;
+  text-align:center;
+}
+.arena{
+  position:relative;
+  height:390px;
+  overflow:hidden;
+  touch-action:manipulation;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:24px;
+  background:linear-gradient(#29193d,#5a2f55 70%,#2b1b33 70%);
+  transition:.7s;
+}
+.arena.calm{background:linear-gradient(#7759a8,#da8caa 70%,#5a3a62 70%)}
+.boss{
+  position:absolute;
+  z-index:6;
+  top:42px;
+  left:30%;
+  font-size:108px;
+  line-height:1;
+  cursor:pointer;
+  filter:drop-shadow(0 10px 10px rgba(0,0,0,.4));
+  animation:bossMove 3.5s ease-in-out infinite alternate;
+  transition:font-size .35s;
+}
+@keyframes bossMove{
+  from{left:8%;top:30px}
+  to{left:55%;top:72px}
+}
+.boss.hit{animation:bossShake .3s}
+@keyframes bossShake{
+  25%{transform:translateX(-10px) rotate(-6deg)}
+  75%{transform:translateX(10px) rotate(6deg)}
+}
+.bossFace{
+  position:absolute;
+  z-index:7;
+  top:91px;
+  left:30%;
+  color:#fff;
+  text-shadow:0 2px 6px #000;
+  font-size:25px;
+  font-weight:900;
+  pointer-events:none;
+  animation:bossMove 3.5s ease-in-out infinite alternate;
+}
+.bossHero{
+  position:absolute;
+  z-index:5;
+  right:27px;
+  bottom:25px;
+  width:88px;
+  height:142px;
+}
+.shot{
+  position:absolute;
+  z-index:8;
+  font-size:30px;
+  pointer-events:none;
+  animation:shot .45s ease-out forwards;
+}
+@keyframes shot{
+  to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:.15}
+}
+.thought{
+  position:absolute;
+  z-index:9;
+  padding:7px 10px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:14px;
+  color:#ded1e7;
+  background:#1d1228;
+  font-size:11px;
+  font-weight:900;
+  animation:bubble 1.2s infinite;
+}
+.bossMsg{
+  position:absolute;
+  z-index:12;
+  right:12px;
+  bottom:11px;
+  left:12px;
+  min-height:38px;
+  padding:9px 12px;
+  border-radius:14px;
+  color:#6b2b58;
+  background:rgba(255,255,255,.93);
+  font-size:12px;
+  font-weight:900;
+  text-align:center;
+}
+
+/* Breath */
+.breathBox{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:230px;
+  height:230px;
+  margin:14px auto;
+}
+.breathCircle{
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff,#ffd1df);
+  box-shadow:0 0 40px rgba(255,214,107,.42);
+  animation:breathe 6s ease-in-out infinite;
+}
+@keyframes breathe{
+  0%,100%{transform:scale(.8)}
+  50%{transform:scale(1.48)}
+}
+.breathText{
+  position:absolute;
+  color:#6b2b58;
+  font-size:13px;
+  font-weight:900;
+}
+.dots{display:flex;justify-content:center;gap:8px}
+.dot{
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:rgba(255,255,255,.25);
+}
+.dot.done{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+
+/* Gifts */
+.gifts{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin:20px 0;
+}
+.gift{
+  position:relative;
+  width:92px;
+  height:105px;
+  border:0;
+  color:#fff;
+  background:transparent;
+  font-size:66px;
+  transition:.2s;
+  animation:giftFloat 1.6s ease-in-out infinite alternate;
+}
+.gift:nth-child(2){animation-delay:.3s}
+.gift:nth-child(3){animation-delay:.6s}
+@keyframes giftFloat{to{transform:translateY(-9px) rotate(3deg)}}
+.gift:hover{transform:scale(1.08)}
+.gift.opened{animation:giftOpen .65s ease forwards}
+@keyframes giftOpen{
+  50%{transform:scale(1.28) rotate(-8deg)}
+  100%{transform:scale(.8);opacity:.25}
+}
+.gift.locked{opacity:.3;pointer-events:none}
+.reward{
+  min-height:102px;
+  padding:15px;
+  border:1px solid rgba(255,214,107,.4);
+  border-radius:20px;
+  background:rgba(255,214,107,.1);
+  line-height:1.9;
+}
+.reward strong{display:block;color:var(--gold);font-size:20px}
+
+/* Star wish */
+.sky{
+  position:relative;
+  height:390px;
+  margin-top:13px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:24px;
+  background:
+    radial-gradient(circle at 50% 110%,rgba(255,111,159,.45),transparent 42%),
+    linear-gradient(#160e35,#38204f);
+}
+.sky:after{
+  content:"";
+  position:absolute;
+  bottom:-30px;
+  left:-10%;
+  width:120%;
+  height:105px;
+  border-radius:50% 50% 0 0;
+  background:#21152d;
+}
+.starBtn{
+  position:absolute;
+  z-index:3;
+  border:0;
+  color:#fff;
+  background:transparent;
+  font-size:28px;
+  filter:drop-shadow(0 0 8px #fff);
+  animation:twinkle 1.2s ease-in-out infinite alternate;
+}
+@keyframes twinkle{to{transform:scale(1.35);opacity:.65}}
+.starBtn.on{
+  color:var(--gold);
+  filter:drop-shadow(0 0 15px var(--gold));
+  animation:none;
+  transform:scale(1.35);
+}
+.line{
+  position:absolute;
+  z-index:2;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform-origin:right center;
+  opacity:0;
+  transition:opacity .4s;
+}
+.line.on{opacity:.8}
+.wishText{
+  position:absolute;
+  z-index:5;
+  right:18px;
+  bottom:22px;
+  left:18px;
+  color:var(--gold);
+  font-size:14px;
+  font-weight:900;
+  text-align:center;
+}
+
+/* SOS */
+.sosOverlay{
+  position:fixed;
+  z-index:300;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(20,10,31,.91);
+  backdrop-filter:blur(9px);
+}
+.sosOverlay.show{display:flex}
+.sosOverlay .card{width:100%;max-width:420px}
+
+/* Result */
+.result-character{
+  position:relative;
+  width:135px;
+  height:210px;
+  margin:4px auto 8px;
+}
+.result-character .character{right:8px;bottom:0}
+.result-box{
+  margin-top:12px;
+  padding:16px;
+  border:1px solid rgba(255,214,107,.36);
+  border-radius:22px;
+  background:rgba(255,214,107,.1);
+}
+.result-title{color:var(--gold);font-size:21px;font-weight:900}
+.result-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:12px;
+}
+.result-grid div{
+  padding:9px 5px;
+  border-radius:15px;
+  background:rgba(0,0,0,.18);
+  font-size:11px;
+}
+.result-grid b{display:block;color:var(--gold);font-size:19px}
+.badges{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:12px;
+}
+.badge{
+  padding:9px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:15px;
+  background:rgba(255,255,255,.08);
+  font-size:11px;
+  font-weight:900;
+  opacity:.45;
+}
+.badge.on{
+  color:var(--gold);
+  border-color:rgba(255,214,107,.45);
+  background:rgba(255,214,107,.15);
+  opacity:1;
+}
+.loveNote,.secret,.coupon{
+  margin-top:12px;
+  padding:14px;
+  border-radius:18px;
+  line-height:2;
+  text-align:right;
+}
+.loveNote{background:rgba(255,255,255,.08)}
+.secret{
+  display:none;
+  border:1px solid rgba(255,214,107,.5);
+  background:linear-gradient(135deg,rgba(255,214,107,.23),rgba(255,111,159,.23));
+}
+.secret.show{display:block;animation:screenIn .6s;text-align:center}
+.secretLine{display:inline-block;font-size:1.3em;font-weight:900;line-height:1.65;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.coupon{
+  color:#512342;
+  border:3px dashed #de6a9a;
+  background:linear-gradient(135deg,#fff,#ffe2ec);
+  text-align:center;
+}
+.coupon b{display:block;color:#c43a7a;font-size:19px}
+.resultCard{
+  margin-top:13px;
+  padding:16px;
+  border-radius:20px;
+  color:#4a2244;
+  background:linear-gradient(135deg,#fff,#ffe3ec);
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+  font-size:13px;
+  line-height:1.9;
+  text-align:right;
+}
+.resultCard h3{margin-bottom:4px;color:#c43a7a}
+.confetti{
+  position:fixed;
+  z-index:250;
+  top:-35px;
+  pointer-events:none;
+  animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{
+  to{transform:translateY(112vh) rotate(650deg);opacity:0}
+}
+.toast{
+  position:fixed;
+  z-index:400;
+  bottom:20px;
+  left:50%;
+  padding:10px 17px;
+  border-radius:999px;
+  color:#5d294f;
+  background:#fff;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+  font-size:13px;
+  font-weight:900;
+  transform:translateX(-50%) translateY(80px);
+  opacity:0;
+  transition:.3s;
+}
+.toast.show{transform:translateX(-50%);opacity:1}
+@media(max-width:390px){
+  h1{font-size:24px}
+  .stage{height:250px}
+  .speech{right:104px;max-width:165px;font-size:11px}
+  .character{right:19px}
+  .game,.arena,.sky{height:370px}
+  .memory-card{height:75px}
+  .result-grid{grid-template-columns:1fr}
+}
+
+.nametag{position:absolute;z-index:9;right:12px;bottom:219px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.96);color:#b3255f;font-size:11.5px;font-weight:900;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.22);animation:tagFloat 2.6s ease-in-out infinite}
+.nametag .h{font-size:13px;line-height:1}
+@keyframes tagFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.player .ptag{position:absolute;left:50%;transform:translateX(-50%);bottom:100%;margin-bottom:1px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.95);color:#b3255f;font-size:10.5px;font-weight:900;white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,0,.22);z-index:7}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="hanona" viewBox="0 0 110 190">
+  <g class="leg-left">
+    <rect x="54" y="139" width="15" height="36" rx="7" fill="#f1b792"/>
+    <ellipse cx="66" cy="176" rx="16" ry="7" fill="#f3d4df"/>
+  </g>
+  <g class="leg-right">
+    <rect x="39" y="139" width="15" height="36" rx="7" fill="#f1b792"/>
+    <ellipse cx="42" cy="176" rx="16" ry="7" fill="#f3d4df"/>
+  </g>
+  <g class="arm-left">
+    <rect x="70" y="89" width="14" height="46" rx="7" transform="rotate(-8 70 89)" fill="#f1b792"/>
+    <circle cx="84" cy="132" r="7" fill="#f1b792"/>
+  </g>
+  <g class="arm-right">
+    <rect x="27" y="89" width="14" height="46" rx="7" transform="rotate(8 27 89)" fill="#f1b792"/>
+    <circle cx="26" cy="132" r="7" fill="#f1b792"/>
+  </g>
+  <path d="M34 82 Q55 72 76 82 L83 147 Q55 160 27 147Z" fill="#e55d92"/>
+  <path d="M38 84 Q55 95 72 84 L69 106 Q55 114 41 106Z" fill="#ffd9e6"/>
+  <path d="M29 126 Q55 139 81 126 L83 147 Q55 160 27 147Z" fill="#ca4380"/>
+  <circle cx="55" cy="112" r="2.4" fill="#fff0f6" opacity=".95"/>
+  <circle cx="55" cy="53" r="31" fill="#f1b792"/>
+  <path d="M24 56 Q20 16 54 14 Q88 16 86 56 Q80 36 55 36 Q30 36 24 56Z" fill="#4b263b"/>
+  <path d="M24 45 Q15 80 34 96 Q28 72 34 49Z" fill="#4b263b"/>
+  <path d="M84 42 Q98 74 76 98 Q83 70 75 45Z" fill="#4b263b"/>
+
+  <path d="M72 20 Q82 10 88 22 Q82 33 71 25Z" fill="#ff8fb8"/>
+  <path d="M72 20 Q64 12 60 22 Q66 30 72 25Z" fill="#ff8fb8"/>
+  <circle cx="72" cy="23" r="3.4" fill="#fff0f6"/>
+  <g class="eye">
+    <ellipse cx="44" cy="54" rx="4.4" ry="5.6" fill="#3a2333"/>
+    <ellipse cx="66" cy="54" rx="4.4" ry="5.6" fill="#3a2333"/>
+    <circle cx="42.6" cy="52" r="1.5" fill="#fff"/>
+    <circle cx="64.6" cy="52" r="1.5" fill="#fff"/>
+    <circle cx="45.6" cy="56.6" r="0.9" fill="#fff" opacity=".85"/>
+    <circle cx="67.6" cy="56.6" r="0.9" fill="#fff" opacity=".85"/>
+  </g>
+  <path d="M38.6 50.5 L35.2 48 M71.4 50.5 L74.8 48" fill="none" stroke="#3a2333" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M49 66 Q55 72 62 65" fill="none" stroke="#a54e62" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="31" cy="62" r="5.5" fill="#eb8191" opacity=".45"/>
+  <circle cx="79" cy="62" r="5.5" fill="#eb8191" opacity=".45"/>
+  <path d="M40 45 Q44.5 41.5 49 45 M61 45 Q65.5 41.5 70 45" fill="none" stroke="#4b263b" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+  <path d="M90 36 l1.5 3.4 3.4 1.5 -3.4 1.5 -1.5 3.4 -1.5 -3.4 -3.4 -1.5 3.4 -1.5z" fill="#ffe9a6" opacity=".95"/>
+</symbol>
+</defs>
+</svg>
+
+<div class="bg" id="bg"></div>
+<div class="toast" id="toast"></div>
+
+<div class="topbar">
+  <div class="topgroup">
+    <button class="sos" onclick="openSOS()">أنا مخنوقة 🆘</button>
+    <button onclick="toggleMute()" id="muteBtn">🔊 الصوت</button>
+  </div>
+  <div class="topgroup">
+    <button onclick="toggleDay()" id="dayBtn">☀️ نهار</button>
+    <button onclick="resetSave()">↻ مسح الحفظ</button>
+  </div>
+</div>
+
+<div class="sosOverlay" id="sos">
+  <div class="card">
+    <div class="tag">🤍 استراحة طوارئ</div>
+    <h2>وقفنا كل حاجة يا حنونة</h2>
+    <p>مفيش نقاط ولا وقت ولا أي حاجة مطلوبة منك.</p>
+    <div class="breathBox">
+      <div class="breathCircle"></div>
+      <div class="breathText">شهيق… زفير</div>
+    </div>
+    <p id="sosText">إنتي مش لوحدك، حتى وإنتي مش قادرة تتكلمي.</p>
+    <button class="btn" onclick="closeSOS()">أنا أحسن، كمّلي</button>
+    <button class="btn secondary" onclick="finishQuietly()">عايزة هدوء وأنهي اللعبة</button>
+  </div>
+</div>
+
+<div class="app">
+
+<section class="screen active" id="intro">
+  <div class="card">
+    <div class="tag">🌸 مغامرة معمولة مخصوص</div>
+    <h1><span class="pink">حنونة</span> ومهمة استرجاع الابتسامة</h1>
+    <p>مغامرة صغيرة فيها حب، ضحك، ذكريات، مفاجآت ورفيق يفضل جنبك للنهاية.</p>
+
+    <div class="stage">
+      <div class="stars"></div>
+      <div class="house"><i class="window"></i></div>
+      <div class="road"></div>
+      <div class="speech" id="speech">أنا مخنوقة شوية… بس هحاول!</div>
+      <div class="shadow"></div>
+      <div class="nametag">حنونة العسولة <span class="h">❤️</span></div>
+      <div class="character" id="introChar">
+        <svg><use href="#hanona"></use></svg>
+      </div>
+    </div>
+
+    <button class="btn" onclick="startIntro()">ابدئي المغامرة</button>
+    <button class="btn secondary" id="continueBtn" style="display:none" onclick="continueGame()">كمّلي من آخر نقطة</button>
+    <p class="small">اللعبة بتحفظ تقدمك تلقائيًا على نفس الجهاز.</p>
+  </div>
+</section>
+
+<section class="screen" id="moodScreen">
+  <div class="card">
+    <div class="tag">🎭 الأول نفهم إحساسك</div>
+    <h2>مزاج حنونة دلوقتي إيه؟</h2>
+    <div class="grid2">
+      <button class="choice" onclick="selectMood(this,'تعبانة')"><b>😔</b>تعبانة</button>
+      <button class="choice" onclick="selectMood(this,'مخنوقة')"><b>😤</b>مخنوقة</button>
+      <button class="choice" onclick="selectMood(this,'محتاجة هدوء')"><b>🌙</b>محتاجة هدوء</button>
+      <button class="choice" onclick="selectMood(this,'عايزة تضحك')"><b>😄</b>عايزة تضحك</button>
+    </div>
+    <button class="btn" id="moodNext" style="opacity:.4;pointer-events:none" onclick="openCompanions()">اختاري رفيقك</button>
+  </div>
+</section>
+
+<section class="screen" id="companionScreen">
+  <div class="card">
+    <div class="tag">🐾 في حد هيكمل معاكي</div>
+    <h2>اختاري رفيق المغامرة</h2>
+    <p>رفيقك هيفضل ظاهر جنب حنونة في المراحل.</p>
+    <div class="grid2">
+      <button class="choice" onclick="selectCompanion(this,'🐱','لوزة القطة')"><b>🐱</b>لوزة القطة</button>
+      <button class="choice" onclick="selectCompanion(this,'🐰','فرفور الأرنب')"><b>🐰</b>فرفور الأرنب</button>
+      <button class="choice" onclick="selectCompanion(this,'🐻','دبدوب')"><b>🐻</b>دبدوب</button>
+      <button class="choice" onclick="selectCompanion(this,'🦋','فراشة الأمل')"><b>🦋</b>فراشة الأمل</button>
+    </div>
+    <div class="companion-preview" id="companionPreview">اختاري رفيقك الأول</div>
+    <button class="btn" id="companionNext" onclick="openMap()">شوفي الخريطة</button>
+  </div>
+</section>
+
+<section class="screen" id="mapScreen">
+  <div class="card">
+    <div class="tag">🗺️ خريطة المغامرة الجديدة</div>
+    <h2>٧ مراحل ومفاجأة سرية</h2>
+    <div class="map">
+      <div class="step"><i>💖</i><div><b>سباق القلوب</b><span>اجمعي الحب وحروف اسم حنونة.</span></div></div>
+      <div class="step"><i>🧠</i><div><b>لعبة الذكريات</b><span>طابقي الكروت وافتحي الذكريات الحلوة.</span></div></div>
+      <div class="step"><i>🌩️</i><div><b>وحش التفكير</b><span>حوّلي الغيمة الكبيرة لوردة.</span></div></div>
+      <div class="step"><i>🌬️</i><div><b>النفس الهادي</b><span>ثلاثة أنفاس من غير استعجال.</span></div></div>
+      <div class="step"><i>🎁</i><div><b>صندوق المفاجأة</b><span>اختاري هديتك بنفسك.</span></div></div>
+      <div class="step"><i>⭐</i><div><b>أمنية النجوم</b><span>وصّلي النجوم واكتبي أمنيتك بقلبك.</span></div></div>
+      <div class="step"><i>💌</i><div><b>النهاية الشخصية</b><span>رسالة وكوبون وكارت للحفظ.</span></div></div>
+    </div>
+    <button class="btn" onclick="openRunnerInstructions()">يلا نبدأ</button>
+  </div>
+</section>
+
+<section class="screen" id="runnerInstructions">
+  <div class="card">
+    <div class="tag">🎮 المرحلة الأولى</div>
+    <h2>سباق القلوب</h2>
+    <p>اجمعي 15 نقطة حب قبل انتهاء الوقت.</p>
+    <p>💖 +1 · 🌸 +2 · ⏰ وقت إضافي · 🛡️ حماية · 🌧️ اقفزي فوق الضغط.</p>
+    <p style="margin-top:9px">دوري كمان على حروف <b class="gold">ح ن و ن ة</b> عشان تفتحي الرسالة السرية.</p>
+    <button class="btn" onclick="beginRunner()">ابدئي السباق</button>
+  </div>
+</section>
+
+<section class="screen" id="runnerScreen">
+  <div class="card game-card">
+    <div class="hud">
+      <div class="stat">💖 الحب: <span id="score">0</span></div>
+      <div class="stat">⏱️ الوقت: <span id="time">42</span></div>
+      <div class="stat">🔥 كومبو: <span id="combo">0</span></div>
+    </div>
+
+    <div class="letters" id="lettersUI"></div>
+
+    <div class="hugbar">
+      <i id="hugFill"></i>
+      <b>🤗 قوة الحضن</b>
+    </div>
+
+    <div class="game" id="game">
+      <div class="floor"></div>
+      <div class="banner" id="banner"></div>
+      <div class="gameCompanion" id="gameCompanion">🐱</div>
+
+      <div class="player running" id="player">
+        <div class="ptag">حنونة العسولة ❤️</div>
+        <div class="shieldRing"></div>
+        <svg><use href="#hanona"></use></svg>
+      </div>
+
+      <div class="overlay" id="runnerOverlay">
+        <div>
+          <b id="runnerTitle"></b>
+          <p id="runnerMessage"></p>
+          <button class="btn" id="runnerAction"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="jump" id="jumpBtn">اقفزي يا حنونة ⬆️</button>
+      <button class="pause" onclick="togglePause()" id="pauseBtn">وقّفي</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="memoryScreen">
+  <div class="card">
+    <div class="tag">🧠 المرحلة الثانية</div>
+    <h2>صندوق الذكريات الحلوة</h2>
+    <p>افتحي كارتين. لو شبه بعض، الذكرى تفضل منوّرة.</p>
+
+    <div class="memory-wrap">
+      <div class="memory-info">
+        <span>المحاولات: <b id="memoryMoves">0</b></span>
+        <span>الأزواج: <b id="memoryPairs">0</b>/6</span>
+      </div>
+      <div class="memory-grid" id="memoryGrid"></div>
+      <div class="memoryHero">
+        <svg><use href="#hanona"></use></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="bossScreen">
+  <div class="card game-card">
+    <div class="tag">🌩️ المرحلة الثالثة: الزعيم</div>
+    <h2>وحش التفكير الزيادة</h2>
+    <div class="hpbar">
+      <i id="bossHPBar"></i>
+      <b>مؤشر الضغط</b>
+    </div>
+
+    <div class="arena" id="arena">
+      <div class="boss" id="boss">🌩️</div>
+      <div class="bossFace" id="bossFace">😠</div>
+      <div class="bossHero running">
+        <svg><use href="#hanona"></use></svg>
+      </div>
+      <div class="gameCompanion" id="bossCompanion" style="right:103px">🐱</div>
+      <div class="bossMsg" id="bossMsg">اضغطي على الغيمة عشان ترمي عليها قلب.</div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="breathScreen">
+  <div class="card">
+    <div class="tag">🌬️ المرحلة الرابعة</div>
+    <h2>استراحة النفس الهادي</h2>
+    <p>لما الدايرة تكبر خدي نفس. لما تصغر طلّعيه. اضغطي بعد كل نفس.</p>
+
+    <div class="breathBox" onclick="completeBreath()">
+      <div class="breathCircle"></div>
+      <div class="breathText" id="breathText">شهيق… زفير</div>
+    </div>
+
+    <div class="dots">
+      <span class="dot" id="breath1"></span>
+      <span class="dot" id="breath2"></span>
+      <span class="dot" id="breath3"></span>
+    </div>
+
+    <button class="btn secondary" onclick="completeBreath()">تم النفس</button>
+  </div>
+</section>
+
+<section class="screen" id="giftScreen">
+  <div class="card">
+    <div class="tag">🎁 المرحلة الخامسة</div>
+    <h2>اختاري صندوق واحد</h2>
+    <p>كل صندوق فيه مفاجأة مختلفة. مفيش اختيار غلط.</p>
+
+    <div class="gifts">
+      <button class="gift" onclick="openGift(this,0)">🎁</button>
+      <button class="gift" onclick="openGift(this,1)">🎁</button>
+      <button class="gift" onclick="openGift(this,2)">🎁</button>
+    </div>
+
+    <div class="reward" id="giftReward">
+      <strong>المفاجأة مستنياكي</strong>
+      دوسي على الصندوق اللي قلبك اختاره.
+    </div>
+
+    <div id="outingAsk" style="display:none;margin-top:14px">
+      <p style="font-weight:900;margin:0 0 10px">تقبلي تنزلي معايا في الخروجة؟ 💖</p>
+      <div style="display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="yesBtn" onclick="acceptOuting()" style="margin-top:0;font-size:1rem;transition:font-size .25s ease,transform .25s ease">أيوة، أقبل 💖</button>
+        <button class="btn secondary" id="noBtn" onclick="shrinkNo()" style="margin-top:0;min-width:110px;font-size:1rem;transition:transform .25s ease,opacity .25s ease">لا</button>
+      </div>
+    </div>
+
+
+    <button class="btn" id="giftNext" style="display:none" onclick="openStars()">روحي للنجوم ⭐</button>
+  </div>
+</section>
+
+<section class="screen" id="starsScreen">
+  <div class="card">
+    <div class="tag">⭐ المرحلة السادسة</div>
+    <h2>كوّني نجمة حنونة</h2>
+    <p>اضغطي على الخمس نجوم عشان تفتحي أمنية خاصة.</p>
+
+    <div class="sky" id="sky">
+      <button class="starBtn" style="top:45px;right:55px" onclick="lightStar(this,0)">★</button>
+      <button class="starBtn" style="top:105px;right:175px" onclick="lightStar(this,1)">★</button>
+      <button class="starBtn" style="top:55px;left:55px" onclick="lightStar(this,2)">★</button>
+      <button class="starBtn" style="top:205px;right:95px" onclick="lightStar(this,3)">★</button>
+      <button class="starBtn" style="top:205px;left:95px" onclick="lightStar(this,4)">★</button>
+
+      <span class="line" id="line1" style="width:135px;top:88px;right:71px;transform:rotate(-25deg)"></span>
+      <span class="line" id="line2" style="width:135px;top:88px;left:71px;transform:rotate(25deg)"></span>
+      <span class="line" id="line3" style="width:130px;top:173px;right:115px;transform:rotate(-63deg)"></span>
+      <span class="line" id="line4" style="width:130px;top:173px;left:115px;transform:rotate(63deg)"></span>
+
+      <div class="wishText" id="wishText">كل نجمة منورة بحاجة حلوة فيكي.</div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="needScreen">
+  <div class="card">
+    <div class="tag">💌 السؤال الأخير</div>
+    <h2>محتاجة إيه دلوقتي يا حنونة؟</h2>
+    <p>اختيارك هيغيّر الرسالة والكوبون اللي في النهاية.</p>
+
+    <div class="grid2">
+      <button class="choice" onclick="chooseNeed('حضن')"><b>🤗</b>حضن</button>
+      <button class="choice" onclick="chooseNeed('حد يسمعني')"><b>👂</b>حد يسمعني</button>
+      <button class="choice" onclick="chooseNeed('ضحك')"><b>😂</b>ضحك</button>
+      <button class="choice" onclick="chooseNeed('هدوء')"><b>🌙</b>هدوء</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="resultScreen">
+  <div class="card">
+    <div class="tag" id="resultTag">🏆 الابتسامة رجعت</div>
+
+    <div class="result-character">
+      <div class="character celebrating">
+        <svg><use href="#hanona"></use></svg>
+      </div>
+    </div>
+
+    <h2 id="resultHeading">برافو يا <span class="pink">حنونة</span>!</h2>
+
+    <div class="result-box">
+      <div class="result-title" id="resultTitle"></div>
+      <p id="resultText"></p>
+
+      <div class="result-grid">
+        <div>نقاط الحب<b id="finalScore">0</b></div>
+        <div>محاولات الذاكرة<b id="finalMoves">0</b></div>
+        <div>أعلى كومبو<b id="finalCombo">0</b></div>
+      </div>
+    </div>
+
+    <div class="badges">
+      <div class="badge" id="badgeLetters">✨ جمعت اسم حنونة</div>
+      <div class="badge" id="badgeMemory">🧠 ملكة الذاكرة</div>
+      <div class="badge" id="badgeBoss">🌩️ هزمت التفكير</div>
+      <div class="badge" id="badgeHug">🤗 فعّلت الحضن</div>
+      <div class="badge" id="badgeStar">⭐ نجمة حنونة</div>
+      <div class="badge" id="badgeCompanion">🐾 عندها رفيق وفيّ</div>
+    </div>
+
+    <div class="loveNote" id="loveNote"></div>
+    <div class="secret" id="secretMessage"></div>
+    <div class="coupon" id="coupon"></div>
+    <div class="resultCard" id="resultCard"></div>
+
+    <button class="btn" onclick="celebrate()">احتفال حنونة 🎉</button>
+    <button class="btn pinkBtn" onclick="downloadCard()">احفظي الكارت صورة 📸</button>
+    <button class="btn secondary" onclick="copyCard()">انسخي الرسالة 📋</button>
+    <button class="btn secondary" onclick="restartGame()">العبي من الأول</button>
+  </div>
+</section>
+
+</div>
+
+<script>
+const NAME=["ح","ن","و","ن","ة"];
+let state={
+  stage:"intro",
+  mood:"",
+  companion:"🐱",
+  companionName:"لوزة القطة",
+  score:0,
+  letters:0,
+  combo:0,
+  maxCombo:0,
+  hits:0,
+  hugUsed:false,
+  memoryMoves:0,
+  memoryWon:false,
+  bossWon:false,
+  stars:0,
+  gift:"",
+  need:"",
+  quiet:false
+};
+
+let muted=false;
+let dayMode=false;
+let audioContext=null;
+let paused=false;
+let wasPaused=false;
+
+/* Background */
+const bg=document.getElementById("bg");
+["💖","🌸","✨","🤍","🌷","⭐"].forEach(icon=>{
+  for(let i=0;i<4;i++){
+    const span=document.createElement("span");
+    span.textContent=icon;
+    span.style.left=Math.random()*100+"%";
+    span.style.fontSize=14+Math.random()*23+"px";
+    span.style.animationDuration=9+Math.random()*10+"s";
+    span.style.animationDelay=-Math.random()*15+"s";
+    bg.appendChild(span);
+  }
+});
+
+/* Sound */
+function beep(frequency,duration=.08,type="sine",volume=.07){
+  if(muted)return;
+  try{
+    audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+    if(audioContext.state==="suspended")audioContext.resume();
+    const oscillator=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+    oscillator.type=type;
+    oscillator.frequency.value=frequency;
+    gain.gain.value=volume;
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start();
+    gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+duration);
+    oscillator.stop(audioContext.currentTime+duration);
+  }catch(e){}
+}
+function soundCollect(){
+  beep(880);
+  setTimeout(()=>beep(1320),60);
+}
+function soundWin(){
+  [523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.2),i*110));
+}
+function vibrate(pattern){
+  if(navigator.vibrate)navigator.vibrate(pattern);
+}
+function toggleMute(){
+  muted=!muted;
+  document.getElementById("muteBtn").textContent=muted?"🔇 صامت":"🔊 الصوت";
+}
+function toggleDay(){
+  dayMode=!dayMode;
+  document.body.classList.toggle("day",dayMode);
+  document.getElementById("dayBtn").textContent=dayMode?"🌙 ليل":"☀️ نهار";
+}
+
+/* Save */
+function save(stage){
+  if(stage)state.stage=stage;
+  try{localStorage.setItem("hanonaSmileAdventure",JSON.stringify(state));}catch(e){}
+}
+function loadSave(){
+  try{
+    const saved=JSON.parse(localStorage.getItem("hanonaSmileAdventure"));
+    if(saved&&saved.stage&&saved.stage!=="intro"){
+      state={...state,...saved};
+      document.getElementById("continueBtn").style.display="inline-block";
+    }
+  }catch(e){}
+}
+function resetSave(){
+  try{localStorage.removeItem("hanonaSmileAdventure");}catch(e){}
+  toast("اتمسح الحفظ القديم");
+  document.getElementById("continueBtn").style.display="none";
+}
+function continueGame(){
+  const allowed=["moodScreen","companionScreen","mapScreen","runnerInstructions","memoryScreen","bossScreen","breathScreen","giftScreen","starsScreen","needScreen","resultScreen"];
+  let stage=allowed.includes(state.stage)?state.stage:"moodScreen";
+
+  if(stage==="runnerScreen")stage="runnerInstructions";
+  if(stage==="memoryScreen")startMemory();
+  else if(stage==="bossScreen")startBoss();
+  else if(stage==="breathScreen")openBreath();
+  else if(stage==="giftScreen")openGifts();
+  else if(stage==="starsScreen")openStars();
+  else if(stage==="resultScreen")showResult();
+  else show(stage);
+
+  updateCompanions();
+}
+
+/* Navigation */
+function show(id){
+  document.querySelectorAll(".screen").forEach(screen=>screen.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  state.stage=id;
+  save();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function toast(message){
+  const element=document.getElementById("toast");
+  element.textContent=message;
+  element.classList.add("show");
+  setTimeout(()=>element.classList.remove("show"),1800);
+}
+
+/* Intro */
+function startIntro(){
+  const character=document.getElementById("introChar");
+  const speech=document.getElementById("speech");
+  character.classList.add("walking");
+  speech.textContent="خطوة صغيرة… وأنا أقدر!";
+  beep(600);
+
+  setTimeout(()=>{
+    character.classList.remove("walking");
+    character.classList.add("jumping");
+    speech.textContent="يلا نرجّع الابتسامة!";
+  },850);
+
+  setTimeout(()=>{
+    character.classList.remove("jumping");
+    show("moodScreen");
+  },1600);
+}
+function selectMood(button,mood){
+  state.mood=mood;
+  document.querySelectorAll("#moodScreen .choice").forEach(x=>x.classList.remove("selected"));
+  button.classList.add("selected");
+  const next=document.getElementById("moodNext");
+  next.style.opacity=1;
+  next.style.pointerEvents="auto";
+  beep(700);
+  save();
+}
+function openCompanions(){
+  show("companionScreen");
+  var first=document.querySelector("#companionScreen .choice");
+  if(first&&!document.querySelector("#companionScreen .choice.selected")){
+    selectCompanion(first,"\uD83D\uDC31","لوزة القطة");
+  }
+}
+function selectCompanion(button,icon,name){
+  state.companion=icon;
+  state.companionName=name;
+  document.querySelectorAll("#companionScreen .choice").forEach(x=>x.classList.remove("selected"));
+  button.classList.add("selected");
+  document.getElementById("companionPreview").innerHTML=`<span class="companion-bounce">${icon}</span> ${name} جاهز يكمل معاكي`;
+  const next=document.getElementById("companionNext");
+  next.style.opacity=1;
+  next.style.pointerEvents="auto";
+  soundCollect();
+  updateCompanions();
+  save();
+}
+function updateCompanions(){
+  document.getElementById("gameCompanion").textContent=state.companion;
+  document.getElementById("bossCompanion").textContent=state.companion;
+}
+function openMap(){
+  if(!document.querySelector("#companionScreen .choice.selected")){toast("اختاري رفيقك الأول");return}
+  show("mapScreen")
+}
+function openRunnerInstructions(){show("runnerInstructions")}
+
+/* Runner */
+const game=document.getElementById("game");
+const player=document.getElementById("player");
+const runnerOverlay=document.getElementById("runnerOverlay");
+const banner=document.getElementById("banner");
+
+const GROUND=57;      /* مستوى وقوف الشخصية */
+const JUMP_POWER=16;  /* قوة النطة */
+const GRAVITY=.68;    /* جاذبية أخف = نطة أعلى وأطول في الهوا */
+
+let runnerPlaying=false;
+let runnerLoop=null;
+let spawnTimer=null;
+let clockTimer=null;
+let timeLeft=42;
+let jumping=false;
+let velocity=0;
+let playerBottom=GROUND;
+let shield=false;
+let hug=0;
+let hugActive=false;
+let lastCloudTime=0;
+
+function scheduleRunner(){
+  cancelAnimationFrame(runnerLoop);
+  runnerLoop=requestAnimationFrame(updateRunner);
+}
+function renderLetters(){
+  document.getElementById("lettersUI").innerHTML=NAME.map((letter,index)=>
+    `<span class="${index<state.letters?"got":""}">${letter}</span>`
+  ).join("");
+}
+function beginRunner(){
+  resetRunner();
+  show("runnerScreen");
+  updateCompanions();
+  runnerPlaying=true;
+  paused=false;
+  runnerOverlay.classList.remove("show");
+  scheduleRunner();
+  spawnTimer=setInterval(spawnRunnerItem,780);
+  clockTimer=setInterval(()=>{
+    if(!runnerPlaying||paused||hugActive)return;
+    timeLeft--;
+    document.getElementById("time").textContent=timeLeft;
+    if(timeLeft<=0)endRunner(false);
+  },1000);
+}
+function resetRunner(){
+  clearInterval(spawnTimer);
+  clearInterval(clockTimer);
+  cancelAnimationFrame(runnerLoop);
+  document.querySelectorAll("#game .item,#game .pop").forEach(x=>x.remove());
+
+  state.score=0;
+  state.letters=0;
+  state.combo=0;
+  state.maxCombo=0;
+  state.hits=0;
+  state.hugUsed=false;
+
+  timeLeft=42;
+  jumping=false;
+  velocity=0;
+  playerBottom=GROUND;
+  shield=false;
+  hug=0;
+  hugActive=false;
+  paused=false;
+  lastCloudTime=0;
+  lastFrame=0;
+
+  player.style.bottom=playerBottom+"px";
+  player.classList.add("running");
+  player.classList.remove("shieldActive");
+  game.classList.remove("hug");
+  banner.classList.remove("show");
+
+  document.getElementById("score").textContent=0;
+  document.getElementById("time").textContent=42;
+  document.getElementById("combo").textContent=0;
+  document.getElementById("hugFill").style.width="0";
+  document.getElementById("pauseBtn").textContent="وقّفي";
+  renderLetters();
+}
+
+let lastFrame=0;
+
+function jump(){
+  if(!runnerPlaying||paused||jumping)return;
+  jumping=true;
+  velocity=JUMP_POWER;
+  player.classList.remove("running");
+  beep(420,.06,"triangle",.04);
+}
+
+/* زرار النط: pointerdown بس، ومن غير ما يتكرر مع click */
+const jumpBtn=document.getElementById("jumpBtn");
+jumpBtn.addEventListener("pointerdown",event=>{
+  event.preventDefault();
+  jump();
+});
+jumpBtn.addEventListener("click",event=>event.preventDefault());
+
+game.addEventListener("pointerdown",event=>{
+  if(event.target.closest(".overlay"))return;
+  event.preventDefault();
+  jump();
+});
+
+document.addEventListener("keydown",event=>{
+  if(!document.getElementById("runnerScreen").classList.contains("active"))return;
+  if(event.code==="Space"||event.code==="ArrowUp"){
+    event.preventDefault();
+    if(!event.repeat)jump();
+  }
+});
+
+function togglePause(){
+  if(!runnerPlaying)return;
+  paused=!paused;
+  document.getElementById("pauseBtn").textContent=paused?"كمّلي":"وقّفي";
+  game.querySelectorAll(".item").forEach(item=>{
+    item.style.animationPlayState=paused?"paused":"running";
+  });
+  if(!paused){
+    lastFrame=0;
+    scheduleRunner();
+  }
+}
+
+function updateRunner(now){
+  if(!runnerPlaying||paused)return;
+
+  /* حركة ثابتة على أي شاشة (60 أو 120 هرتز) */
+  if(!lastFrame)lastFrame=now;
+  const dt=Math.min(2,(now-lastFrame)/16.67);
+  lastFrame=now;
+
+  if(jumping){
+    playerBottom+=velocity*dt;
+    velocity-=GRAVITY*dt;
+
+    if(playerBottom<=GROUND){
+      playerBottom=GROUND;
+      velocity=0;
+      jumping=false;
+      player.classList.add("running");
+    }
+    player.style.bottom=playerBottom+"px";
+  }
+
+  checkRunnerCollisions();
+  runnerLoop=requestAnimationFrame(updateRunner);
+}
+
+function spawnRunnerItem(){
+  if(!runnerPlaying||paused)return;
+
+  const now=performance.now();
+  const random=Math.random();
+  const item=document.createElement("div");
+  item.classList.add("item");
+
+  function flying(bottom){
+    item.style.bottom=bottom+Math.random()*95+"px";
+  }
+
+  const cloudAllowed=!hugActive&&now-lastCloudTime>1700;
+
+  if(state.letters<5&&(42-timeLeft)>=(state.letters+1)*5&&!document.querySelector("#game .item[data-type=letter]")){
+    item.classList.add("letterItem");
+    item.textContent=NAME[state.letters];
+    item.dataset.type="letter";
+    flying(125);
+  }else if(random<.46){
+    item.classList.add("collectible");
+    item.textContent="💖";
+    item.dataset.type="heart";
+    flying(118);
+  }else if(random<.64){
+    item.classList.add("collectible");
+    item.textContent="🌸";
+    item.dataset.type="flower";
+    flying(135);
+  }else if(random<.72){
+    item.classList.add("collectible");
+    item.textContent="⏰";
+    item.dataset.type="clock";
+    flying(125);
+  }else if(random<.8){
+    item.classList.add("collectible");
+    item.textContent="🛡️";
+    item.dataset.type="shield";
+    flying(125);
+  }else if(cloudAllowed){
+    item.classList.add("cloud");
+    item.textContent=Math.random()>.5?"🌧️":"🌪️";
+    item.dataset.type="cloud";
+    lastCloudTime=now;
+  }else{
+    item.classList.add("collectible");
+    item.textContent="💗";
+    item.dataset.type="heart";
+    flying(120);
+  }
+
+  /* الغيوم سرعتها ثابتة عشان توقيت النط يبقى مفهوم */
+  item.style.animationDuration=item.dataset.type==="cloud"
+    ?"3.1s"
+    :2.8+Math.random()*.75+"s";
+
+  game.appendChild(item);
+  item.addEventListener("animationend",()=>item.remove());
+}
+
+function checkRunnerCollisions(){
+  const playerRect=player.getBoundingClientRect();
+
+  document.querySelectorAll("#game .item").forEach(item=>{
+    if(item.dataset.hit)return;
+
+    const rect=item.getBoundingClientRect();
+    const type=item.dataset.type;
+    let touching;
+
+    if(type==="cloud"){
+      /* تصادم أرحم: بنقيس بالرجلين، ولو الرجلين فوق نص الغيمة تعدّي */
+      const horizontal=!(playerRect.right-24<rect.left||playerRect.left+24>rect.right);
+      const cloudSafeHeight=52+44*.55;
+      touching=horizontal&&playerBottom<cloudSafeHeight;
+    }else{
+      touching=!(
+        playerRect.right-12<rect.left||
+        playerRect.left+12>rect.right||
+        playerRect.bottom-8<rect.top||
+        playerRect.top+8>rect.bottom
+      );
+    }
+
+    if(!touching)return;
+
+    item.dataset.hit="1";
+
+    if(type==="heart"){
+      addRunnerScore(1);
+      runnerPop("+1 حب 💖",rect);
+      soundCollect();
+    }
+
+    if(type==="flower"){
+      addRunnerScore(2);
+      runnerPop("+2 ورد 🌸",rect);
+      soundWin();
+    }
+
+    if(type==="letter"){
+      state.letters++;
+      renderLetters();
+      addRunnerScore(1);
+      runnerPop("حرف "+item.textContent+" ✨",rect);
+      soundWin();
+      vibrate([25,35,25]);
+    }
+
+    if(type==="clock"){
+      timeLeft+=5;
+      document.getElementById("time").textContent=timeLeft;
+      runnerPop("+5 ثواني ⏰",rect);
+      soundCollect();
+    }
+
+    if(type==="shield"){
+      shield=true;
+      player.classList.add("shieldActive");
+      runnerPop("درع حماية 🛡️",rect);
+      soundWin();
+    }
+
+    if(type==="cloud"){
+      if(shield){
+        shield=false;
+        player.classList.remove("shieldActive");
+        runnerPop("الدرع حماكي 🤍",rect);
+        beep(550);
+      }else{
+        state.hits++;
+        state.combo=0;
+        state.score=Math.max(0,state.score-1);
+        document.getElementById("score").textContent=state.score;
+        document.getElementById("combo").textContent=0;
+        runnerPop("ولا يهمك 🤍",rect);
+        beep(160,.18,"sawtooth",.05);
+        vibrate(70);
+        player.animate([
+          {filter:"drop-shadow(0 0 0 rgba(255,80,120,0))"},
+          {filter:"drop-shadow(0 0 14px rgba(255,80,120,.9))"},
+          {filter:"drop-shadow(0 0 0 rgba(255,80,120,0))"}
+        ],{duration:380});
+      }
+    }
+
+    item.remove();
+
+    if(state.score>=15)endRunner(true);
+  });
+}
+
+function addRunnerScore(points){
+  state.combo++;
+  state.maxCombo=Math.max(state.maxCombo,state.combo);
+
+  if(state.combo%5===0){
+    points+=2;
+    runnerPop("كومبو +2 🔥",player.getBoundingClientRect());
+  }
+
+  state.score+=points;
+  document.getElementById("score").textContent=state.score;
+  document.getElementById("combo").textContent=state.combo;
+
+  if(!hugActive){
+    hug=Math.min(10,hug+points);
+    document.getElementById("hugFill").style.width=hug*10+"%";
+    if(hug>=10)activateHug();
+  }
+}
+
+function activateHug(){
+  hugActive=true;
+  state.hugUsed=true;
+  game.classList.add("hug");
+  banner.textContent="🤗 الوقت وقف… خدي حضن كبير";
+  banner.classList.add("show");
+  soundWin();
+  vibrate([40,50,40,50,120]);
+
+  document.querySelectorAll("#game .cloud").forEach(cloud=>{
+    cloud.textContent="🌸";
+    cloud.dataset.type="flower";
+    cloud.className="item collectible";
+    cloud.style.bottom="145px";
+  });
+
+  setTimeout(()=>{
+    hugActive=false;
+    hug=0;
+    game.classList.remove("hug");
+    banner.classList.remove("show");
+    document.getElementById("hugFill").style.width="0";
+  },5000);
+}
+
+function runnerPop(text,rect){
+  const element=document.createElement("div");
+  const gameRect=game.getBoundingClientRect();
+  element.className="pop";
+  element.textContent=text;
+  element.style.left=Math.max(0,rect.left-gameRect.left)+"px";
+  element.style.top=Math.max(0,rect.top-gameRect.top)+"px";
+  game.appendChild(element);
+  setTimeout(()=>element.remove(),850);
+}
+
+function endRunner(won){
+  if(!runnerPlaying)return;
+
+  runnerPlaying=false;
+  jumping=false;
+  clearInterval(spawnTimer);
+  clearInterval(clockTimer);
+  cancelAnimationFrame(runnerLoop);
+  document.querySelectorAll("#game .item").forEach(x=>x.remove());
+  playerBottom=GROUND;
+  player.style.bottom=GROUND+"px";
+  runnerOverlay.classList.add("show");
+  if(state.letters<5){state.letters=5;renderLetters();}
+
+  const title=document.getElementById("runnerTitle");
+  const message=document.getElementById("runnerMessage");
+  const action=document.getElementById("runnerAction");
+
+  if(won){
+    title.textContent="سباق ناجح يا حنونة! 🌸";
+    message.textContent=`جمعتي ${state.score} نقطة حب. ${state.companionName} فخور بيكي جدًا. وكلمة حنونة كمّلت ❤️`;
+    action.textContent="افتحي لعبة الذكريات";
+    action.onclick=startMemory;
+    soundWin();
+    save("memoryScreen");
+  }else{
+    title.textContent="الوقت خلص، مش طاقتك 🤍";
+    message.textContent="مفيش خسارة هنا. خدي نفسك وجربي براحتك.";
+    action.textContent="محاولة جديدة";
+    action.onclick=beginRunner;
+  }
+}
+
+/* Memory */
+let memoryFirst=null;
+let memorySecond=null;
+let memoryLocked=false;
+let memoryPairs=0;
+
+function startMemory(){
+  show("memoryScreen");
+  state.memoryMoves=0;
+  state.memoryWon=false;
+  memoryPairs=0;
+  memoryFirst=null;
+  memorySecond=null;
+  memoryLocked=false;
+
+  document.getElementById("memoryMoves").textContent=0;
+  document.getElementById("memoryPairs").textContent=0;
+
+  const symbols=["💖","🌸","🌙","☕","🎵","🦋"];
+  const cards=[...symbols,...symbols].sort(()=>Math.random()-.5);
+  const grid=document.getElementById("memoryGrid");
+  grid.innerHTML="";
+
+  cards.forEach(symbol=>{
+    const button=document.createElement("button");
+    button.className="memory-card";
+    button.dataset.symbol=symbol;
+    button.innerHTML=`
+      <span class="inner">
+        <span class="front">؟</span>
+        <span class="back">${symbol}</span>
+      </span>
+    `;
+    button.onclick=()=>flipMemory(button);
+    grid.appendChild(button);
+  });
+}
+function flipMemory(card){
+  if(memoryLocked||card===memoryFirst||card.classList.contains("matched"))return;
+
+  card.classList.add("open");
+  beep(620);
+
+  if(!memoryFirst){
+    memoryFirst=card;
+    return;
+  }
+
+  memorySecond=card;
+  memoryLocked=true;
+  state.memoryMoves++;
+  document.getElementById("memoryMoves").textContent=state.memoryMoves;
+
+  if(memoryFirst.dataset.symbol===memorySecond.dataset.symbol){
+    setTimeout(()=>{
+      memoryFirst.classList.add("matched");
+      memorySecond.classList.add("matched");
+      memoryPairs++;
+      document.getElementById("memoryPairs").textContent=memoryPairs;
+      soundCollect();
+      memoryFirst=null;
+      memorySecond=null;
+      memoryLocked=false;
+
+      if(memoryPairs===6){
+        state.memoryWon=true;
+        save("bossScreen");
+        setTimeout(()=>{
+          toast("فتحتي كل الذكريات الحلوة 💖");
+          startBoss();
+        },850);
+      }
+    },350);
+  }else{
+    setTimeout(()=>{
+      memoryFirst.classList.remove("open");
+      memorySecond.classList.remove("open");
+      memoryFirst=null;
+      memorySecond=null;
+      memoryLocked=false;
+    },800);
+  }
+}
+
+/* Boss */
+const arena=document.getElementById("arena");
+const boss=document.getElementById("boss");
+const bossFace=document.getElementById("bossFace");
+const bossHPBar=document.getElementById("bossHPBar");
+const bossMsg=document.getElementById("bossMsg");
+let bossHP=12;
+let bossActive=false;
+let thoughtTimer=null;
+
+const positiveLines=[
+  "إنتي كفاية زي ما إنتي 🤍",
+  "مش لازم تحلي كل حاجة النهارده",
+  "التعب مش معناه إنك ضعيفة",
+  "خدي وقتك، مفيش سباق",
+  "إنتي محبوبة من غير شروط",
+  "الغيمة هتعدي وإنتي هتفضلي",
+  "مش كل فكرة في دماغك حقيقة",
+  "الراحة حق، مش مكافأة",
+  "ضحكتك أهم من أي مهمة",
+  "النهارده صعب، مش العمر كله",
+  "أنا جنبك، مش مستني منك حاجة",
+  "برافو… الغيمة خلاص بتختفي"
+];
+const badThoughts=[
+  "مش هتقدري",
+  "لازم تبقي مثالية",
+  "كله غلطك",
+  "هتفشلي",
+  "محدش فاهمك",
+  "إنتي مش كفاية"
+];
+
+function startBoss(){
+  show("bossScreen");
+  updateCompanions();
+  bossHP=12;
+  bossActive=true;
+  boss.textContent="🌩️";
+  boss.style.fontSize="";
+  bossFace.textContent="😠";
+  bossHPBar.style.width="100%";
+  arena.classList.remove("calm");
+  bossMsg.textContent="اضغطي على الغيمة عشان ترمي عليها قلب.";
+  document.querySelectorAll(".thought").forEach(x=>x.remove());
+  clearInterval(thoughtTimer);
+  thoughtTimer=setInterval(spawnBadThought,1700);
+}
+boss.addEventListener("pointerdown",event=>{
+  if(!bossActive)return;
+  event.preventDefault();
+
+  const arenaRect=arena.getBoundingClientRect();
+  const bossRect=boss.getBoundingClientRect();
+  const shot=document.createElement("div");
+  const startX=arenaRect.width-70;
+  const startY=arenaRect.height-120;
+
+  shot.className="shot";
+  shot.textContent="💖";
+  shot.style.left=startX+"px";
+  shot.style.top=startY+"px";
+  shot.style.setProperty("--dx",(bossRect.left-arenaRect.left+bossRect.width/2-startX)+"px");
+  shot.style.setProperty("--dy",(bossRect.top-arenaRect.top+bossRect.height/2-startY)+"px");
+  arena.appendChild(shot);
+  setTimeout(()=>shot.remove(),500);
+
+  bossHP--;
+  bossHPBar.style.width=bossHP/12*100+"%";
+  boss.style.fontSize=108-(12-bossHP)*4+"px";
+  boss.classList.remove("hit");
+  void boss.offsetWidth;
+  boss.classList.add("hit");
+  bossFace.textContent=bossHP>8?"😠":bossHP>4?"😐":"🥺";
+  bossMsg.textContent=positiveLines[11-bossHP];
+  soundCollect();
+  vibrate(25);
+
+  if(bossHP<=0)defeatBoss();
+});
+function spawnBadThought(){
+  if(!bossActive)return;
+
+  const thought=document.createElement("button");
+  thought.className="thought";
+  thought.textContent=badThoughts[Math.floor(Math.random()*badThoughts.length)];
+  thought.style.left=8+Math.random()*58+"%";
+  thought.style.top=44+Math.random()*29+"%";
+
+  thought.onclick=()=>{
+    thought.textContent="مش حقيقة ✨";
+    thought.style.background="#87506f";
+    beep(990);
+    setTimeout(()=>thought.remove(),300);
+  };
+
+  arena.appendChild(thought);
+  setTimeout(()=>thought.remove(),3500);
+}
+function defeatBoss(){
+  bossActive=false;
+  state.bossWon=true;
+  clearInterval(thoughtTimer);
+  document.querySelectorAll(".thought").forEach(x=>x.remove());
+
+  boss.textContent="🌸";
+  bossFace.textContent="😊";
+  boss.style.fontSize="108px";
+  arena.classList.add("calm");
+  bossMsg.innerHTML=`وحش التفكير اتحول لوردة 🌸<br><button class="btn" style="min-width:0;margin-top:7px;padding:8px 16px" onclick="openBreath()">خدي نفس هادي</button>`;
+
+  soundWin();
+  vibrate([40,40,40,40,160]);
+  celebrate();
+  save("breathScreen");
+}
+
+/* Breath */
+let breathCount=0;
+function openBreath(){
+  breathCount=0;
+  ["breath1","breath2","breath3"].forEach(id=>document.getElementById(id).classList.remove("done"));
+  document.getElementById("breathText").textContent="شهيق… زفير";
+  show("breathScreen");
+}
+function completeBreath(){
+  if(breathCount>=3)return;
+
+  breathCount++;
+  document.getElementById("breath"+breathCount).classList.add("done");
+  beep(520,.3,"sine",.045);
+  vibrate(20);
+
+  document.getElementById("breathText").textContent=
+    breathCount<3?"جميل… كمان نفس":"تمام يا حنونة 🤍";
+
+  if(breathCount===3){
+    save("giftScreen");
+    setTimeout(openGifts,750);
+  }
+}
+
+/* Gifts */
+const giftOptions=[
+  {
+    title:"كوبون حضن بدون مدة صلاحية 🤗",
+    text:"يُستخدم في أي وقت ومن غير سبب ومن غير ما تحتاجي تشرحي حاجة.",
+    coupon:"حضن طويل من غير أسئلة"
+  },
+  {
+    title:"حمودي عايزك يخرجك 💖",
+    text:"أنا اللي هختار المكان والوقت والأكل. إنتي مش هتفكري في أي حاجة، هتلبسي وتنزلي بس.",
+    coupon:"خروجة من ترتيب حمودي"
+  },
+  {
+    title:"ساعة حكي كاملة 👂",
+    text:"ساعة كاملة أسمعك فيها للآخر، من غير مقاطعة ومن غير حلول مش مطلوبة.",
+    coupon:"ساعة حكي من غير مقاطعة"
+  }
+];
+let noClicks=0;
+function resetOutingAsk(){
+  noClicks=0;
+  const box=document.getElementById("outingAsk");
+  const yes=document.getElementById("yesBtn");
+  const no=document.getElementById("noBtn");
+  box.style.display="none";
+  yes.style.fontSize="1rem";
+  yes.style.transform="scale(1)";
+  yes.textContent="أيوة، أقبل 💖";
+  no.style.display="inline-block";
+  no.style.transform="scale(1)";
+  no.style.opacity="1";
+}
+function shrinkNo(){
+  noClicks++;
+  const yes=document.getElementById("yesBtn");
+  const no=document.getElementById("noBtn");
+  no.style.transform="scale("+Math.max(0,1-noClicks*0.25)+")";
+  no.style.opacity=String(Math.max(0,1-noClicks*0.28));
+  yes.style.fontSize=(1+noClicks*0.28)+"rem";
+  if(noClicks>=4)no.style.display="none";
+}
+function acceptOuting(){
+  document.getElementById("yesBtn").textContent="اتفقنا 💖";
+  document.getElementById("noBtn").style.display="none";
+  try{celebrate(20)}catch(e){}
+  try{soundWin()}catch(e){}
+  try{vibrate([20,40,20])}catch(e){}
+}
+function openGifts(){
+  show("giftScreen");
+  document.querySelectorAll(".gift").forEach(gift=>{
+    gift.className="gift";
+    gift.disabled=false;
+  });
+  resetOutingAsk();
+  document.getElementById("giftNext").style.display="none";
+  document.getElementById("giftReward").innerHTML="<strong>المفاجأة مستنياكي</strong>دوسي على الصندوق اللي قلبك اختاره.";
+}
+function openGift(element,index){
+  const chosen=giftOptions[index];
+  state.gift=chosen.coupon;
+
+  document.querySelectorAll(".gift").forEach(gift=>{
+    if(gift!==element)gift.classList.add("locked");
+    gift.disabled=true;
+  });
+  element.classList.add("opened");
+
+  setTimeout(()=>{
+    document.getElementById("giftReward").innerHTML=`<strong>${chosen.title}</strong>${chosen.text}`;
+    document.getElementById("giftNext").style.display="inline-block";
+    if(index===1)document.getElementById("outingAsk").style.display="block";
+    soundWin();
+    celebrate(25);
+  },500);
+
+  save("starsScreen");
+}
+
+/* Stars */
+let litStars=new Set();
+function openStars(){
+  litStars.clear();
+  document.querySelectorAll(".starBtn").forEach(star=>star.classList.remove("on"));
+  document.querySelectorAll(".line").forEach(line=>line.classList.remove("on"));
+  document.getElementById("wishText").textContent="كل نجمة منورة بحاجة حلوة فيكي.";
+  show("starsScreen");
+}
+function lightStar(element,index){
+  if(litStars.has(index))return;
+
+  litStars.add(index);
+  element.classList.add("on");
+  state.stars=litStars.size;
+
+  if(index>0){
+    const line=document.getElementById("line"+index);
+    if(line)line.classList.add("on");
+  }
+
+  const messages=[
+    "أول نجمة: قلبك الحنين 💖",
+    "تاني نجمة: قوتك حتى وإنتي تعبانة",
+    "تالت نجمة: ضحكتك اللي بتغيّر اليوم",
+    "رابع نجمة: وجودك اللي بيفرق",
+    "خامس نجمة: أمنية إنك تفضلي بخير"
+  ];
+
+  document.getElementById("wishText").textContent=messages[index];
+  soundCollect();
+  vibrate(20);
+
+  if(litStars.size===5){
+    soundWin();
+    celebrate(35);
+    save("needScreen");
+    setTimeout(()=>show("needScreen"),1500);
+  }
+}
+
+/* Ending */
+const endings={
+  "حضن":{
+    tag:"🤗 نهاية الحضن",
+    title:"حنونة اختارت الحضن",
+    text:"أوقات الحضن بيقول كلام أكتر من ألف رسالة.",
+    note:"خدي حضن طويل من غير أسئلة، ومن غير ما تشرحي أي حاجة. ولو مش جنبك دلوقتي، حطي إيدك على قلبك واعتبري إني هناك.",
+    coupon:"حضن طويل يُستخدم وقت الحاجة"
+  },
+  "حد يسمعني":{
+    tag:"👂 نهاية الحكي",
+    title:"حنونة اختارت تتكلم",
+    text:"إنك تحكي مش ضعف. ده شجاعة وثقة.",
+    note:"أنا موجود أسمعك من أول الحكاية لآخرها، من غير مقاطعة، ومن غير ما أحوّل كل كلمة لنصيحة.",
+    coupon:"ساعة حكي من غير مقاطعة"
+  },
+  "ضحك":{
+    tag:"😂 نهاية الضحك",
+    title:"حنونة اختارت الضحك",
+    text:"الضحكة مش معناها إن المشكلة مش مهمة. معناها إنك أقوى منها.",
+    note:"مهمتي الرسمية الليلة إني أضحكك. فيديوهات، ذكريات، هزار بايخ، أي حاجة لحد ما أشوف ضحكتك.",
+    coupon:"سهرة ضحك على حسابي"
+  },
+  "هدوء":{
+    tag:"🌙 نهاية الهدوء",
+    title:"حنونة اختارت الهدوء",
+    text:"الهدوء مش انسحاب. ده وقت بترجعي فيه لنفسك.",
+    note:"هسيبلك مساحتك من غير ما أبعد. مش هضغط عليكي تتكلمي، بس أول ما تحتاجيني هتلاقيني قريب.",
+    coupon:"وقت هادي من غير أي ضغط"
+  }
+};
+const moodNotes={
+  "تعبانة":"عارف إنك تعبانة. مش هطلب منك تكمّلي كأن مفيش حاجة. الراحة حقك.",
+  "مخنوقة":"الخنقة دي غيمة، مش سقف. هتعدي حتى لو مش باين دلوقتي.",
+  "محتاجة هدوء":"مش لازم تشرحي سكوتك. خدي الهدوء اللي محتاجاه كله.",
+  "عايزة تضحك":"ضحكتك تستاهل مغامرة كاملة عشان ترجع."
+};
+function chooseNeed(need){
+  state.need=need;
+  state.quiet=false;
+  soundCollect();
+  save("resultScreen");
+  showResult();
+}
+function finishQuietly(){
+  state.need="هدوء";
+  state.quiet=true;
+  document.getElementById("sos").classList.remove("show");
+  stopAllGames();
+  save("resultScreen");
+  showResult();
+}
+function showResult(){
+  show("resultScreen");
+
+  const ending=endings[state.need]||endings["هدوء"];
+  document.getElementById("resultTag").textContent=ending.tag;
+  document.getElementById("resultHeading").innerHTML=state.quiet
+    ?"براحتك يا <span class='pink'>حنونة</span> 🤍"
+    :"برافو يا <span class='pink'>حنونة</span>!";
+
+  document.getElementById("resultTitle").textContent=state.quiet
+    ?"حنونة اختارت نفسها"
+    :ending.title;
+
+  document.getElementById("resultText").textContent=state.quiet
+    ?"وقفتي اللعبة لما احتجتي تهدي. ده مش انسحاب، ده اهتمام بنفسك."
+    :ending.text;
+
+  document.getElementById("finalScore").textContent=state.score;
+  document.getElementById("finalMoves").textContent=state.memoryMoves;
+  document.getElementById("finalCombo").textContent=state.maxCombo;
+
+  document.getElementById("badgeLetters").classList.toggle("on",state.letters>=5);
+  document.getElementById("badgeMemory").classList.toggle("on",state.memoryWon&&state.memoryMoves<=12);
+  document.getElementById("badgeBoss").classList.toggle("on",state.bossWon);
+  document.getElementById("badgeHug").classList.toggle("on",state.hugUsed);
+  document.getElementById("badgeStar").classList.toggle("on",state.stars>=5);
+  document.getElementById("badgeCompanion").classList.add("on");
+
+  document.getElementById("loveNote").innerHTML=`
+    <b class="pink">يا حنونة،</b><br>
+    ${moodNotes[state.mood]||"إنتي مهمة حتى في الأيام اللي مش قادرة فيها تعملي أي حاجة."}<br><br>
+    ${ending.note}<br><br>
+    وافتكري: مش مطلوب منك تكوني قوية طول الوقت. أنا هنا، وبحبك. 🤍
+  `;
+
+  const secret=document.getElementById("secretMessage");
+  if(state.letters>=5){
+    secret.classList.add("show");
+    secret.innerHTML=`
+      <b class="gold">✨ الرسالة السرية لأنك جمعتي اسمك</b><br>
+      <span class="secretLine">متزعليش يحنونة 💖</span><br>
+      <span class="secretLine">حمودي بيحبك</span>
+    `;
+  }else{
+    secret.classList.remove("show");
+  }
+
+  const couponText=state.gift||ending.coupon;
+  document.getElementById("coupon").innerHTML=`
+    <b>🎟️ كوبون حنونة الرسمي</b>
+    ${couponText}<br>
+    صالح في أي وقت، ومن غير تاريخ انتهاء.
+  `;
+
+  const date=new Date().toLocaleDateString("ar-EG",{
+    weekday:"long",
+    day:"numeric",
+    month:"long",
+    year:"numeric"
+  });
+
+  document.getElementById("resultCard").innerHTML=`
+    <h3>🌸 شهادة حنونة لاسترجاع الابتسامة</h3>
+    اللقب: <b>${state.quiet?"حنونة اختارت نفسها":ending.title}</b><br>
+    الرفيق: <b>${state.companion} ${state.companionName}</b><br>
+    نقاط الحب: <b>${state.score}</b><br>
+    أعلى كومبو: <b>${state.maxCombo}</b><br>
+    أمنية النجوم: <b>${state.stars}/5</b><br>
+    الهدية: <b>${couponText}</b><br>
+    التاريخ: ${date}<br>
+    <span style="color:#c43a7a">معمولة مخصوص لحنونة من حد بيحبها جدًا 🤍</span>
+  `;
+
+  if(!state.quiet){
+    celebrate();
+    soundWin();
+  }
+}
+
+/* Card export */
+function downloadCard(){
+  const canvas=document.createElement("canvas");
+  canvas.width=1080;
+  canvas.height=1350;
+  const ctx=canvas.getContext("2d");
+  const ending=endings[state.need]||endings["هدوء"];
+
+  const gradient=ctx.createLinearGradient(0,0,1080,1350);
+  gradient.addColorStop(0,"#49255d");
+  gradient.addColorStop(.55,"#a64c75");
+  gradient.addColorStop(1,"#f19ab6");
+  ctx.fillStyle=gradient;
+  ctx.fillRect(0,0,1080,1350);
+
+  ctx.fillStyle="rgba(255,255,255,.12)";
+  roundRect(ctx,70,70,940,1210,55);
+  ctx.fill();
+
+  ctx.direction="rtl";
+  ctx.textAlign="center";
+  ctx.fillStyle="#ffd66b";
+  ctx.font="bold 48px Cairo, sans-serif";
+  ctx.fillText("🌸 شهادة استرجاع الابتسامة 🌸",540,175);
+
+  ctx.fillStyle="#ffffff";
+  ctx.font="bold 82px Cairo, sans-serif";
+  ctx.fillText("حنونة",540,300);
+
+  ctx.font="bold 37px Cairo, sans-serif";
+  ctx.fillStyle="#ffdce8";
+  ctx.fillText(state.quiet?"حنونة اختارت نفسها":ending.title,540,390);
+
+  ctx.font="32px Cairo, sans-serif";
+  ctx.fillStyle="#ffffff";
+  ctx.fillText("نقاط الحب: "+state.score,540,515);
+  ctx.fillText("أعلى كومبو: "+state.maxCombo,540,575);
+  ctx.fillText("رفيق المغامرة: "+state.companion+" "+state.companionName,540,635);
+
+  ctx.fillStyle="#fff2bd";
+  roundRect(ctx,150,735,780,235,35);
+  ctx.fill();
+
+  ctx.fillStyle="#6a2e56";
+  ctx.font="bold 35px Cairo, sans-serif";
+  ctx.fillText("🎟️ كوبون حنونة الرسمي",540,805);
+
+  ctx.font="30px Cairo, sans-serif";
+  wrapCanvasText(ctx,state.gift||ending.coupon,540,865,680,48);
+
+  ctx.fillStyle="#ffffff";
+  ctx.font="30px Cairo, sans-serif";
+  ctx.fillText("إنتي مش لوحدك… وأنا جنبك دايمًا 🤍",540,1080);
+
+  ctx.fillStyle="#ffd66b";
+  ctx.font="26px Cairo, sans-serif";
+  ctx.fillText(new Date().toLocaleDateString("ar-EG"),540,1175);
+
+  const link=document.createElement("a");
+  link.download="كارت-حنونة.png";
+  link.href=canvas.toDataURL("image/png");
+  link.click();
+  toast("اتحفظ الكارت صورة 📸");
+}
+function roundRect(ctx,x,y,width,height,radius){
+  ctx.beginPath();
+  ctx.moveTo(x+radius,y);
+  ctx.arcTo(x+width,y,x+width,y+height,radius);
+  ctx.arcTo(x+width,y+height,x,y+height,radius);
+  ctx.arcTo(x,y+height,x,y,radius);
+  ctx.arcTo(x,y,x+width,y,radius);
+  ctx.closePath();
+}
+function wrapCanvasText(ctx,text,x,y,maxWidth,lineHeight){
+  const words=text.split(" ");
+  let line="";
+  let currentY=y;
+
+  words.forEach(word=>{
+    const test=line+word+" ";
+    if(ctx.measureText(test).width>maxWidth&&line){
+      ctx.fillText(line,x,currentY);
+      line=word+" ";
+      currentY+=lineHeight;
+    }else{
+      line=test;
+    }
+  });
+  ctx.fillText(line,x,currentY);
+}
+function copyCard(){
+  const text=document.getElementById("resultCard").innerText+"\n\n"+document.getElementById("loveNote").innerText;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text)
+      .then(()=>toast("اتنسخت الرسالة 📋"))
+      .catch(()=>toast("النسخ مش متاح هنا"));
+  }else{
+    toast("النسخ غير متاح على المتصفح ده");
+  }
+}
+
+/* SOS */
+function openSOS(){
+  wasPaused=paused;
+  if(runnerPlaying&&!paused)togglePause();
+
+  const messages={
+    "تعبانة":"إنتي تعبانة، مش ضعيفة. مفيش حاجة مطلوبة منك دلوقتي.",
+    "مخنوقة":"الخنقة دي غيمة، مش سقف. هتعدي.",
+    "محتاجة هدوء":"خدي الهدوء كله. مش لازم تردي ولا تشرحي.",
+    "عايزة تضحك":"هنضحك، بس الأول نفس واحد هادي."
+  };
+
+  document.getElementById("sosText").textContent=
+    messages[state.mood]||"إنتي مش لوحدك، حتى وإنتي مش قادرة تتكلمي.";
+
+  document.getElementById("sos").classList.add("show");
+  vibrate([80,50,80]);
+}
+function closeSOS(){
+  document.getElementById("sos").classList.remove("show");
+  if(runnerPlaying&&paused&&!wasPaused)togglePause();
+}
+function stopAllGames(){
+  runnerPlaying=false;
+  bossActive=false;
+  jumping=false;
+  clearInterval(spawnTimer);
+  clearInterval(clockTimer);
+  clearInterval(thoughtTimer);
+  cancelAnimationFrame(runnerLoop);
+}
+
+/* Celebration */
+function celebrate(amount=60){
+  const icons=["🎉","✨","💖","🌸","🤍","🌷","⭐"];
+  for(let i=0;i<amount;i++){
+    const element=document.createElement("div");
+    element.className="confetti";
+    element.textContent=icons[Math.floor(Math.random()*icons.length)];
+    element.style.left=Math.random()*100+"%";
+    element.style.fontSize=15+Math.random()*22+"px";
+    element.style.animationDuration=2.4+Math.random()*1.8+"s";
+    element.style.animationDelay=Math.random()*.8+"s";
+    document.body.appendChild(element);
+    setTimeout(()=>element.remove(),5000);
+  }
+}
+
+/* Restart */
+function restartGame(){
+  stopAllGames();
+  try{localStorage.removeItem("hanonaSmileAdventure");}catch(e){}
+
+  state={
+    stage:"intro",
+    mood:"",
+    companion:"🐱",
+    companionName:"لوزة القطة",
+    score:0,
+    letters:0,
+    combo:0,
+    maxCombo:0,
+    hits:0,
+    hugUsed:false,
+    memoryMoves:0,
+    memoryWon:false,
+    bossWon:false,
+    stars:0,
+    gift:"",
+    need:"",
+    quiet:false
+  };
+
+  document.getElementById("continueBtn").style.display="none";
+  document.getElementById("introChar").className="character";
+  document.getElementById("speech").textContent="أنا مخنوقة شوية… بس هحاول!";
+  document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));
+  document.getElementById("moodNext").style.opacity=.4;
+  document.getElementById("moodNext").style.pointerEvents="none";
+  document.getElementById("companionNext").style.opacity=.4;
+  document.getElementById("companionNext").style.pointerEvents="none";
+  document.getElementById("companionPreview").textContent="اختاري رفيقك الأول";
+  updateCompanions();
+  renderLetters();
+  show("intro");
+}
+
+renderLetters();
+loadSave();
+updateCompanions();
+</script>
+</body>
+</html>
